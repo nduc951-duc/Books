@@ -1,0 +1,68 @@
+{{#fillContent 'css'}}
+<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+{{/fillContent}}
+
+{{#fillContent 'js'}}
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+<script>
+         const quill = new Quill('#editor', {
+    theme: 'snow'
+    });
+
+    document.querySelector('#frmCreate').addEventListener('submit', function(e) {
+        document.querySelector('#review_content').value = quill.root.innerHTML;
+    });
+</script>
+{{/fillContent}}
+
+
+
+<div class="card">
+    <div class="card-header">
+        <h5>Tạo bài công thức mới</h5>
+    </div>
+    <div class="card-body">
+        <form action="/books/create" id="frmCreate" method="post">
+            <div class="mb-3">
+                <label for="title" class="form-label">Tiêu đề</label>
+                <input type="text" class="form-control" id="title" name="title" required>
+            </div>
+            <div class="mb-3">
+                <label for="cover_image_url" class="form-label">Đường dẫn hình ảnh minh hoạ</label>
+                <input type="text" class="form-control" id="cover_image_url" name="cover_image_url" required>
+            </div>
+            <div class="mb-3">
+                <label for="author_id" class="form-label">Tác giả</label>
+                <select class="form-select" id="author_id" name="author_id" required>
+                    {{#each authors}}
+                    <option value="{{id}}">{{name}}</option>
+                    {{/each}}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="rating" class="form-label">Đánh giá</label>
+                <select class="form-select" id="rating" name="rating" required>
+                    <option value="1">1 sao</option>
+                    <option value="2">2 sao</option>
+                    <option value="3">3 sao</option>
+                    <option value="4">4 sao</option>
+                    <option value="5">5 sao</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="review_content" class="form-label">Nội dung</label>
+                <div id="editor" style="height: 250px;"></div>
+                <input type="hidden" id="review_content" name="review_content">
+            </div>
+            <div class="card-footer">
+                <a class="btn btn-outline-secondary" href="/books" role="button">
+                <i class="bi bi-arrow-left"></i> Quay lại
+                </a>
+                <button type="submit" class="btn btn-success">
+                <i class="bi bi-check"></i> Lưu
+                </button>
+            </div>
+        </form>
+    </div>
+    <div class="card-footer text-muted">Footer</div>
+</div>

@@ -5,8 +5,9 @@ import { engine } from 'express-handlebars';
 import hbs_sections from 'express-handlebars-sections';
 
 // Import model và router cần thiết cho bài thi
-import * as cuisineModel from './models/cuisine.model.js';
-import recipeRoute from './routes/recipe.route.js';
+import * as authorModel from './models/author.model.js';
+import bookRoute from './routes/book.route.js';
+import authorRoute from './routes/author.route.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -33,23 +34,25 @@ app.use('/static', express.static('static'));
 // Middleware toàn cục: Lấy danh sách chuyên mục để hiển thị trên layout
 app.use(async function (req, res, next) {
     try {
-        const cuisines = await cuisineModel.findAll();
-        res.locals.globalCuisines = cuisines; // Gán vào res.locals để tất cả view đều dùng được
+        const authors = await authorModel.findAll();
+        res.locals.globalAuthors = authors; // Gán vào res.locals để tất cả view đều dùng được
         next();
     } catch (error) {
-        console.error("Lỗi khi lấy danh sách chuyên mục:", error);
+        console.error("Lỗi khi lấy danh sách tác giả:", error);
         next(error);
     }
 });
 
 // Route chính
-// Trang chủ sẽ chuyển hướng thẳng đến trang danh sách bài viết
+// Trang chủ sẽ chuyển hướng thẳng đến trang danh sách sách
 app.get('/', function (req, res) {
-    res.redirect('/recipes');
+    res.redirect('/books');
 });
 
-// Gắn router xử lý các yêu cầu liên quan đến '/articles'
-app.use('/recipes', recipeRoute);
+app.use('/authors', authorRoute);
+
+// Gắn router xử lý các yêu cầu liên quan đến '/books'
+app.use('/books', bookRoute);
 
 // 4. XỬ LÝ LỖI
 // Middleware xử lý lỗi 404 (khi không tìm thấy route)

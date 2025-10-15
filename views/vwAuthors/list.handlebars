@@ -1,0 +1,37 @@
+<div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5> Danh sách các tác giả</h5>
+            <a href="/authors/create" class="btn btn-primary btn-sm d-flex justify-content-between align-items-end">
+                <i class="bi bi-plus-circle"></i> Thêm mới
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-16 mb-16">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Tên tác giả</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each authors}}
+                            <tr>
+                            <th scope="row">{{id}}</th>
+                            <td>{{name}}</td>
+                            </tr>
+                           {{/each}}
+                        </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="card-footer d-flex justify-content-end">
+                <a class="btn btn-outline-secondary float-end" href="/books" role="button">
+                <i class="bi bi-arrow-left"></i> Quay lại
+                </a>
+    </div>
+</div>
+    
